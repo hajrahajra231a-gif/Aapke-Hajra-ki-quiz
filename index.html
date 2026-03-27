@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>How Well Do You Know Hajra? 💖</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #ffe6f0;
+      text-align: center;
+      padding: 20px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px gray;
+      max-width: 400px;
+      margin: auto;
+    }
+    button {
+      background: #ff4d88;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    input {
+      padding: 8px;
+      width: 80%;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>How Well Do You Know Hajra? 💕</h2>
+
+  <form id="quizForm">
+
+    <p>1. Aapki Hajra ka favorite colour konsa hai?</p>
+    <input type="text" id="q1"><br>
+
+    <p>2. Hajra ki favourite chinese dish konsi hai?</p>
+    <input type="text" id="q2"><br>
+
+    <p>3. Hajra ki height kitni hai?</p>
+    <input type="text" id="q3"><br>
+
+    <p>4. Aap Hajra se 2nd time kab mile the? (date likho)</p>
+    <input type="text" id="q4"><br>
+
+    <p>5. Aapko Hajra kyu pasand hai? 💖</p>
+    <input type="text" id="q5"><br>
+
+    <button type="button" onclick="checkAnswers()">Submit</button>
+
+  </form>
+
+  <h3 id="result"></h3>
+</div>
+
+<script>
+function checkAnswers() {
+  let score = 0;
+
+  let q1 = document.getElementById("q1").value.toLowerCase();
+  let q2 = document.getElementById("q2").value.toLowerCase();
+  let q3 = document.getElementById("q3").value.toLowerCase();
+
+  if(q1.includes("black") || q1.includes("maroon")) score++;
+  if(q2.includes("pasta")) score++;
+  if(q3.includes("5'6") || q3.includes("5.6")) score++;
+
+  let resultText = "";
+
+  if(score == 3){
+    resultText = "😍 Wow! You know Hajra very well!";
+  } else if(score == 2){
+    resultText = "😊 Not bad! You know her a little!";
+  } else {
+    resultText = "😅 Oops! You need to know Hajra better!";
+  }
+
+  document.getElementById("result").innerText = "Score: " + score + "/3 \n" + resultText;
+}
+</script>
+
+</body>
+</html>
